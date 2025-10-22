@@ -6,4 +6,9 @@ public class CategoriaChance : ICategoria
     {
         return lanzamientos.Sum();
     }
+
+    public int CalcularPuntaje(Lanzamiento lanzamiento)
+    {
+        return lanzamiento.ObtenerPuntaje();
+    }
 }

@@ -17,7 +17,7 @@ public class YatziTest
         var categoria = "chance";
 
         //Act
-        var puntajeCalculado = puntaje.Obtener(valoresDados);
+        var puntajeCalculado = puntaje.Obtener(new Lanzamiento(valoresDados));
         //Assert
         puntajeCalculado.Should().Be(puntajeEsperado);
     }
@@ -31,7 +31,7 @@ public class YatziTest
         //Arrange
         var puntaje = new Puntaje(new CategoriaYatzy());
         //Act
-        var puntajeCalculado = puntaje.Obtener(valoresDados);
+        var puntajeCalculado = puntaje.Obtener(new Lanzamiento(valoresDados));
         //Assert
         puntajeCalculado.Should().Be(puntajeEsperado);
     }
@@ -57,7 +57,7 @@ public class YatziTest
         var puntaje = new Puntaje(new CategoriaNumerica(categoria));
         
         //Act
-        var puntajeCalculado = puntaje.Obtener(valoresDados);
+        var puntajeCalculado = puntaje.Obtener(new Lanzamiento(valoresDados));
         //Assert
         puntajeCalculado.Should().Be(puntajeEsperado);
     }
@@ -73,7 +73,7 @@ public class YatziTest
         var puntaje = new Puntaje(new CategoriaPar());
         
         //Act
-        var puntajeCalculado = puntaje.Obtener(valoresDados);
+        var puntajeCalculado = puntaje.Obtener(new Lanzamiento(valoresDados));
         //Assert
         puntajeCalculado.Should().Be(puntajeEsperado);
     }
@@ -88,7 +88,7 @@ public class YatziTest
         var puntaje = new Puntaje(new CategoriaDosPares());
         
         //Act
-        var puntajeCalculado = puntaje.Obtener(valoresDados);
+        var puntajeCalculado = puntaje.Obtener(new Lanzamiento(valoresDados));
         //Assert
         puntajeCalculado.Should().Be(puntajeEsperado);
     }
@@ -104,7 +104,7 @@ public class YatziTest
         var puntaje = new Puntaje(new CategoriaTrio());
 
         //Act
-        var puntajeCalculado = puntaje.Obtener(valoresDados);
+        var puntajeCalculado = puntaje.Obtener(new Lanzamiento(valoresDados));
 
         //Assert
         puntajeCalculado.Should().Be(puntajeEsperado);
@@ -118,7 +118,7 @@ public class YatziTest
         //Arrange
         var puntaje = new Puntaje(new CategoriaCuarteto());
         //Act
-        var puntajeCalculado = puntaje.Obtener(valoresDados);
+        var puntajeCalculado = puntaje.Obtener(new Lanzamiento(valoresDados));
         //Assert
         puntajeCalculado.Should().Be(puntajeEsperado);
     }

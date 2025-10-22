@@ -2,15 +2,10 @@
 
 public class CategoriaPar : ICategoria
 {
-    public int CalcularPuntaje(int[] lanzamientos)
+    public int CalcularPuntaje(Lanzamiento lanzamiento)
     {
-        var primerParEncontrado = lanzamientos
-            .GroupBy(valorDado => valorDado)
-            .Where(grupo => grupo.Count() > 1)
-            .Select(grupo => grupo.Key)
-            .OrderByDescending(grupo => grupo)
-            .FirstOrDefault();
+        int numeroConPar = lanzamiento.ObtenerNumeroDePrimerPar();
         
-        return primerParEncontrado * 2;
+        return numeroConPar * 2;
     }
 }

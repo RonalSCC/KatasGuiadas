@@ -2,13 +2,10 @@
 
 public class CategoriaCuarteto : ICategoria
 {
-    public int CalcularPuntaje(int[] lanzamientos)
+    public int CalcularPuntaje(Lanzamiento lanzamiento)
     {
-        var valorCuarteto = lanzamientos.CountBy(valorDado => valorDado)
-            .Where(conteo => conteo.Value > 3)
-            .Select(conteo => conteo.Key)
-            .FirstOrDefault();
+        var numeroConCuarteto = lanzamiento.ObtenerNumeroDePrimerCuarteto();
 
-        return valorCuarteto * 4;
+        return numeroConCuarteto * 4;
     }
 }

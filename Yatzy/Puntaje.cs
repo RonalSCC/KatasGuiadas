@@ -4,8 +4,8 @@ namespace Yatzy;
 
 public class Puntaje(ICategoria categoria) 
 {
-    public int Obtener(int[] lanzamientos)
+    public int Obtener(Lanzamiento lanzamiento)
     {
-        return categoria.CalcularPuntaje(lanzamientos);
+        return categoria.CalcularPuntaje(lanzamiento);
     }
 }

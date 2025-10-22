@@ -2,9 +2,9 @@
 
 public class CategoriaYatzy : ICategoria
 {
-    public int CalcularPuntaje(int[] lanzamientos)
+    public int CalcularPuntaje(Lanzamiento lanzamiento)
     {
-        var sonTodosIguales = lanzamientos.All(x => x.Equals(lanzamientos[0]));
-        return sonTodosIguales ? 50 : 0;
+        var sonIguales = lanzamiento.SonTodosIguales();
+        return sonIguales ? 50 : 0;
     }
 }

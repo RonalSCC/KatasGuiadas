@@ -2,13 +2,10 @@
 
 public class CategoriaTrio : ICategoria
 {
-    public int CalcularPuntaje(int[] lanzamientos)
+    public int CalcularPuntaje(Lanzamiento lanzamiento)
     {
-        var valorTrio = lanzamientos.CountBy(valorDado => valorDado)
-            .Where(conteo => conteo.Value > 2)
-            .Select(conteo => conteo.Key)
-            .FirstOrDefault();
+        int numeroConTrio = lanzamiento.ObtenerNumeroDePrimerTrio();
 
-        return valorTrio * 3;
+        return numeroConTrio * 3;
     }
 }

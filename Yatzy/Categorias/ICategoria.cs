@@ -2,5 +2,5 @@
 
 public interface ICategoria
 {
-    public int CalcularPuntaje(int[] lanzamientos);
+    public int CalcularPuntaje(Lanzamiento lanzamientos);
 }

@@ -17,8 +17,9 @@ public class CategoriaNumerica : ICategoria
         };
     }
 
-    public int CalcularPuntaje(int[] lanzamientos)
+    public int CalcularPuntaje(Lanzamiento lanzamiento)
     {
-        return lanzamientos.Where(w => w == _numero).Sum();
+        IEnumerable<int> numerosIguales = lanzamiento.ObtenerNumerosIgualesSegun(_numero);
+        return numerosIguales.Sum();
     }
 }

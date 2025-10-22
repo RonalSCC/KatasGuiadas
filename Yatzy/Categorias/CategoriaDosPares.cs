@@ -1,14 +1,10 @@
 ﻿namespace Yatzy.Categorias;
 
 public class CategoriaDosPares : ICategoria {
-    public int CalcularPuntaje(int[] lanzamientos)
+    public int CalcularPuntaje(Lanzamiento lanzamiento)
     {
-        var listaPares = lanzamientos
-            .CountBy(valorDado => valorDado)
-            .Where(conteo => conteo.Value > 1)
-            .Select(grupo => grupo.Key)
-            .ToList();
+        IEnumerable<int> paresEncontrados = lanzamiento.ObtenerPares();
         
-        return listaPares.Count == 2 ? listaPares.Select(pares => pares * 2).Sum() : 0;
+        return paresEncontrados.Count() == 2 ? paresEncontrados.Select(pares => pares * 2).Sum() : 0;
     }
 }
