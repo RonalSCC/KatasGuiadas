@@ -4,6 +4,8 @@ namespace Yatzy;
 
 public class YatziTest
 {
+    private readonly CalculadoraPuntajeYatzy _calculadoraPuntajeYatzy = new CalculadoraPuntajeYatzy();
+
     [Theory]
     [InlineData(new[] { 1, 1, 3, 3, 6 }, 14)]
     [InlineData(new[] { 4, 5, 5, 6, 1 }, 21)]
@@ -14,7 +16,7 @@ public class YatziTest
         var categoria = "chance";
 
         //Act
-        var puntajeCalculado = CalcularPuntaje(valoresDados, categoria);
+        var puntajeCalculado = _calculadoraPuntajeYatzy.CalcularPuntaje(valoresDados, categoria);
         //Assert
         puntajeCalculado.Should().Be(puntajeEsperado);
     }
@@ -28,7 +30,7 @@ public class YatziTest
         //Arrange
         var categoria = "yatzy";
         //Act
-        var puntajeCalculado = CalcularPuntaje(valoresDados, categoria);
+        var puntajeCalculado = _calculadoraPuntajeYatzy.CalcularPuntaje(valoresDados, categoria);
         //Assert
         puntajeCalculado.Should().Be(puntajeEsperado);
     }
@@ -52,7 +54,7 @@ public class YatziTest
     {
         //Arrange
         //Act
-        var puntajeCalculado = CalcularPuntaje(valoresDados, categoria);
+        var puntajeCalculado = _calculadoraPuntajeYatzy.CalcularPuntaje(valoresDados, categoria);
         //Assert
         puntajeCalculado.Should().Be(puntajeEsperado);
     }
@@ -67,7 +69,7 @@ public class YatziTest
         //Arrange
         var categoria = "pair";
         //Act
-        var puntajeCalculado = CalcularPuntaje(valoresDados, categoria);
+        var puntajeCalculado = _calculadoraPuntajeYatzy.CalcularPuntaje(valoresDados, categoria);
         //Assert
         puntajeCalculado.Should().Be(puntajeEsperado);
     }
@@ -82,7 +84,7 @@ public class YatziTest
         //Arrange
         var categoria = "two pairs";
         //Act
-        var puntajeCalculado = CalcularPuntaje(valoresDados, categoria);
+        var puntajeCalculado = _calculadoraPuntajeYatzy.CalcularPuntaje(valoresDados, categoria);
         //Assert
         puntajeCalculado.Should().Be(puntajeEsperado);
     }
@@ -91,6 +93,7 @@ public class YatziTest
     [InlineData(new[] { 4, 4, 4, 3, 1 }, 12)]
     [InlineData(new[] { 2, 3, 5, 5, 5 }, 15)]
     [InlineData(new[] { 2, 3, 5, 5, 1 }, 0)]
+    [InlineData(new[] { 1, 1, 1, 1, 1 }, 3)]
     public void Si_TengoValoresDados_Y_TengoLaCategoria_Three_Of_A_Kind_Debe_Dar_PuntajeEsperado(int[] valoresDados,
         int puntajeEsperado)
     {
@@ -98,7 +101,7 @@ public class YatziTest
         var categoria = "three of a kind";
 
         //Act
-        var puntajeCalculado = CalcularPuntaje(valoresDados, categoria);
+        var puntajeCalculado = _calculadoraPuntajeYatzy.CalcularPuntaje(valoresDados, categoria);
 
         //Assert
         puntajeCalculado.Should().Be(puntajeEsperado);
@@ -106,13 +109,15 @@ public class YatziTest
 
     [Theory]
     [InlineData(new[] { 1, 1, 1, 1, 3 }, 4)]
+    [InlineData(new[] { 1, 1, 1, 1, 1 }, 4)]
+    [InlineData(new[] { 3, 3, 3, 4, 5 }, 0)]
     public void Si_TengoValoresDados_Y_TengoLaCategoria_Four_Of_A_Kind_Debe_Dar_PuntajeEsperado(int[] valoresDados,
         int puntajeEsperado)
     {
         //Arrange
         var categoria = "four of a kind";
         //Act
-        var puntajeCalculado = CalcularPuntaje(valoresDados, categoria);
+        var puntajeCalculado = _calculadoraPuntajeYatzy.CalcularPuntaje(valoresDados, categoria);
         //Assert
         puntajeCalculado.Should().Be(puntajeEsperado);
     }
@@ -126,7 +131,7 @@ public class YatziTest
         //Arrange
         var categoria = "small straight";
         //Act
-        var puntajeCalculado = CalcularPuntaje(valoresDados, categoria);
+        var puntajeCalculado = _calculadoraPuntajeYatzy.CalcularPuntaje(valoresDados, categoria);
         //Assert
         puntajeCalculado.Should().Be(puntajeEsperado);
     }
@@ -141,7 +146,7 @@ public class YatziTest
         var categoria = "large straight";
 
         // Act
-        var puntajeCalculado = CalcularPuntaje(valoresDados, categoria);
+        var puntajeCalculado = _calculadoraPuntajeYatzy.CalcularPuntaje(valoresDados, categoria);
 
         //Assert
         puntajeCalculado.Should().Be(puntajeEsperado);
@@ -157,117 +162,14 @@ public class YatziTest
         //Arrange
         var categoria = "full house";
         //Act
-        var puntajeCalculado = CalcularPuntaje(valoresDados, categoria);
+        var puntajeCalculado = _calculadoraPuntajeYatzy.CalcularPuntaje(valoresDados, categoria);
         //Assert
         puntajeCalculado.Should().Be(puntajeEsperado);
 
     }
-
-    private int CalcularPuntaje(int[] valoresDados, string categoria)
-    {
-        return categoria switch
-        {
-            "yatzy" => CalcularYatzy(valoresDados),
-            "ones" => CalcularNumericas(valoresDados, CategoriasNumericas.Ones),
-            "twos" => CalcularNumericas(valoresDados, CategoriasNumericas.Twos),
-            "threes" => CalcularNumericas(valoresDados, CategoriasNumericas.Threes),
-            "fours" => CalcularNumericas(valoresDados, CategoriasNumericas.Fours),
-            "fives" => CalcularNumericas(valoresDados, CategoriasNumericas.Fives),
-            "sixes" => CalcularNumericas(valoresDados, CategoriasNumericas.Sixes),
-            "pair" => CalcularPares(valoresDados),
-            "two pairs" => CalcularDosPares(valoresDados),
-            "three of a kind" => CalcularTrio(valoresDados),
-            "four of a kind" => CalcularCuarteto(valoresDados),
-            "small straight" => CalcularEscaleraCorta(valoresDados),
-            "large straight" => CalcularEscaleraLarga(valoresDados),
-            "full house" => CalcularCasaLlena(valoresDados),
-            "chance" => CalcularChance(valoresDados),
-        };
-    }
-
-    private int CalcularCasaLlena(int[] valoresDados)
-    {
-        var puntajeTrio = CalcularTrio(valoresDados);
-        var puntajePar = valoresDados
-            .CountBy(valorDado => valorDado)
-            .Where(conteo => conteo.Value == 2)
-            .Select(par => par.Key * 2)
-            .FirstOrDefault() ;
-        
-        return (puntajeTrio == 0 || puntajePar == 0) ? 0 : valoresDados.Sum();
-    }
-
-    private int CalcularEscaleraLarga(int[] valoresDados)
-    {
-        var esEscaleraLarga = valoresDados.Order().SequenceEqual([2,3,4,5,6]);
-        return esEscaleraLarga ? 20 : 0;
-    }
-
-    private int CalcularEscaleraCorta(int[] valoresDados)
-    {
-        var esEscaleraCorta = valoresDados.Order().SequenceEqual([1, 2, 3, 4, 5]);
-
-        return esEscaleraCorta ? 15 : 0;
-    }
-
-    private int CalcularCuarteto(int[] valoresDados)
-    {
-        var valorCuarteto = valoresDados.CountBy(valorDado => valorDado)
-            .Where(conteo => conteo.Value > 3)
-            .Select(conteo => conteo.Key)
-            .FirstOrDefault();
-
-        return valorCuarteto * 4;
-    }
-
-    private static int CalcularTrio(int[] valoresDados)
-    {
-        var valorTrio = valoresDados.CountBy(valorDado => valorDado)
-            .Where(conteo => conteo.Value > 2)
-            .Select(conteo => conteo.Key)
-            .FirstOrDefault();
-
-        return valorTrio * 3;
-    }
-
-    private int CalcularDosPares(int[] valoresDados)
-    {
-        var listaPares = valoresDados
-            .CountBy(valorDado => valorDado)
-            .Where(conteo => conteo.Value > 1)
-            .Select(grupo => grupo.Key)
-            .ToList();
-
-        return listaPares.Count == 2 ? listaPares.Select(pares => pares * 2).Sum() : 0;
-    }
-
-    private static int CalcularNumericas(int[] valoresDados, CategoriasNumericas tipoCategoria)
-    {
-        return valoresDados.Where(w => w == (int)tipoCategoria).Sum();
-    }
-
-    private static int CalcularChance(int[] valoresDados)
-    {
-        return valoresDados.Sum();
-    }
-
-    private static int CalcularYatzy(int[] valoresDados)
-    {
-        var sonTodosIguales = valoresDados.All(x => x.Equals(valoresDados[0]));
-        return sonTodosIguales ? 50 : 0;
-    }
-
-    private static int CalcularPares(int[] valoresDados)
-    {
-        var primerParEncontrado = valoresDados
-            .GroupBy(valorDado => valorDado)
-            .Where(grupo => grupo.Count() > 1)
-            .Select(grupo => grupo.Key)
-            .OrderByDescending(grupo => grupo)
-            .FirstOrDefault();
-        return primerParEncontrado * 2;
-    }
 }
+
+
 
 public enum CategoriasNumericas
 {
