@@ -73,10 +73,11 @@ public class YatziTest
     }
 
     [Theory]
-    [InlineData(new[] { 1,1,2,3,3 }, 8)]
-    [InlineData(new[] { 1,1,2,3,4 }, 0)]
-    [InlineData(new[] { 1,1,1,1,4 }, 0)]
-    public void Si_TengoValoresDados_Y_TengoLaCategoria_Two_Pair_Debe_Dar_PuntajeEsperado(int[] valoresDados, int puntajeEsperado)
+    [InlineData(new[] { 1, 1, 2, 3, 3 }, 8)]
+    [InlineData(new[] { 1, 1, 2, 3, 4 }, 0)]
+    [InlineData(new[] { 1, 1, 1, 1, 4 }, 0)]
+    public void Si_TengoValoresDados_Y_TengoLaCategoria_Two_Pair_Debe_Dar_PuntajeEsperado(int[] valoresDados,
+        int puntajeEsperado)
     {
         //Arrange
         var categoria = "two pairs";
@@ -87,9 +88,9 @@ public class YatziTest
     }
 
     [Theory]
-    [InlineData(new[] { 4, 4, 4, 3, 1}, 12)]
-    [InlineData(new[] { 2, 3, 5, 5, 5}, 15)]
-    [InlineData(new[] { 2, 3, 5, 5, 1}, 0)]
+    [InlineData(new[] { 4, 4, 4, 3, 1 }, 12)]
+    [InlineData(new[] { 2, 3, 5, 5, 5 }, 15)]
+    [InlineData(new[] { 2, 3, 5, 5, 1 }, 0)]
     public void Si_TengoValoresDados_Y_TengoLaCategoria_Three_Of_A_Kind_Debe_Dar_PuntajeEsperado(int[] valoresDados,
         int puntajeEsperado)
     {
@@ -101,12 +102,12 @@ public class YatziTest
 
         //Assert
         puntajeCalculado.Should().Be(puntajeEsperado);
-
     }
 
     [Theory]
-    [InlineData(new[] {1 ,1 ,1 ,1 ,3}, 4)]
-    public void Si_TengoValoresDados_Y_TengoLaCategoria_Four_Of_A_Kind_Debe_Dar_PuntajeEsperado(int[] valoresDados, int puntajeEsperado)
+    [InlineData(new[] { 1, 1, 1, 1, 3 }, 4)]
+    public void Si_TengoValoresDados_Y_TengoLaCategoria_Four_Of_A_Kind_Debe_Dar_PuntajeEsperado(int[] valoresDados,
+        int puntajeEsperado)
     {
         //Arrange
         var categoria = "four of a kind";
@@ -117,9 +118,10 @@ public class YatziTest
     }
 
     [Theory]
-    [InlineData(new[] {5, 3, 4, 2, 1}, 15)]
-    [InlineData(new[] {2, 3, 4, 5, 6}, 0)]
-    public void Si_TengoValoresDados_Y_TengoLaCategoria_Small_Straight_Debe_Dar_PuntajeEsperado(int[] valoresDados, int puntajeEsperado)
+    [InlineData(new[] { 5, 3, 4, 2, 1 }, 15)]
+    [InlineData(new[] { 2, 3, 4, 5, 6 }, 0)]
+    public void Si_TengoValoresDados_Y_TengoLaCategoria_Small_Straight_Debe_Dar_PuntajeEsperado(int[] valoresDados,
+        int puntajeEsperado)
     {
         //Arrange
         var categoria = "small straight";
@@ -127,7 +129,21 @@ public class YatziTest
         var puntajeCalculado = CalcularPuntaje(valoresDados, categoria);
         //Assert
         puntajeCalculado.Should().Be(puntajeEsperado);
+    }
 
+    [Theory]
+    [InlineData(new[] { 2, 3, 4, 5, 6 }, 20)]
+    public void Si_TengoValoresDados_Y_TengoLaCategoria_Large_Straight_Debe_Dar_PuntajeEsperado(int[] valoresDados,
+        int puntajeEsperado)
+    {
+        //Arrange
+        var categoria = "large straight";
+
+        // Act
+        var puntajeCalculado = CalcularPuntaje(valoresDados, categoria);
+
+        //Assert
+        puntajeCalculado.Should().Be(puntajeEsperado);
     }
 
     private int CalcularPuntaje(int[] valoresDados, string categoria)
@@ -146,7 +162,8 @@ public class YatziTest
             "three of a kind" => CalcularTrio(valoresDados),
             "four of a kind" => CalcularCuarteto(valoresDados),
             "small straight" => CalcularEscaleraCorta(valoresDados),
-            "chance" => CalcularChance(valoresDados)
+            "large straight" => 20,
+            "chance" => CalcularChance(valoresDados),
         };
     }
 
@@ -154,7 +171,7 @@ public class YatziTest
     {
         var esEscaleraCorta = valoresDados.Order().ToList().SequenceEqual([1, 2, 3, 4, 5]);
 
-        return esEscaleraCorta ? 15: 0;
+        return esEscaleraCorta ? 15 : 0;
     }
 
     private int CalcularCuarteto(int[] valoresDados)
@@ -184,7 +201,7 @@ public class YatziTest
             .Where(conteo => conteo.Value > 1)
             .Select(grupo => grupo.Key)
             .ToList();
-        
+
         return listaPares.Count == 2 ? listaPares.Select(pares => pares * 2).Sum() : 0;
     }
 
