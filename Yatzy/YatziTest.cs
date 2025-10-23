@@ -133,6 +133,7 @@ public class YatziTest
 
     [Theory]
     [InlineData(new[] { 2, 3, 4, 5, 6 }, 20)]
+    [InlineData(new []{1,2,3,4,5},0)]
     public void Si_TengoValoresDados_Y_TengoLaCategoria_Large_Straight_Debe_Dar_PuntajeEsperado(int[] valoresDados,
         int puntajeEsperado)
     {
@@ -162,14 +163,20 @@ public class YatziTest
             "three of a kind" => CalcularTrio(valoresDados),
             "four of a kind" => CalcularCuarteto(valoresDados),
             "small straight" => CalcularEscaleraCorta(valoresDados),
-            "large straight" => 20,
+            "large straight" => CalcularEscaleraLarga(valoresDados),
             "chance" => CalcularChance(valoresDados),
         };
     }
 
+    private int CalcularEscaleraLarga(int[] valoresDados)
+    {
+        var esEscaleraLarga = valoresDados.Order().SequenceEqual([2,3,4,5,6]);
+        return esEscaleraLarga ? 20 : 0;
+    }
+
     private int CalcularEscaleraCorta(int[] valoresDados)
     {
-        var esEscaleraCorta = valoresDados.Order().ToList().SequenceEqual([1, 2, 3, 4, 5]);
+        var esEscaleraCorta = valoresDados.Order().SequenceEqual([1, 2, 3, 4, 5]);
 
         return esEscaleraCorta ? 15 : 0;
     }
