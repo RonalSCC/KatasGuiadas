@@ -106,7 +106,7 @@ public class YatziTest
 
     [Theory]
     [InlineData(new[] {1 ,1 ,1 ,1 ,3}, 4)]
-    public void Si_TengoValoresDados_Y_TengoLaCategoria_Four_Of_A_Kind_Debe_Dar_PuntajeEsperando(int[] valoresDados, int puntajeEsperado)
+    public void Si_TengoValoresDados_Y_TengoLaCategoria_Four_Of_A_Kind_Debe_Dar_PuntajeEsperado(int[] valoresDados, int puntajeEsperado)
     {
         //Arrange
         var categoria = "four of a kind";
@@ -114,6 +114,19 @@ public class YatziTest
         var puntajeCalculado = CalcularPuntaje(valoresDados, categoria);
         //Assert
         puntajeCalculado.Should().Be(puntajeEsperado);
+    }
+
+    [Theory]
+    [InlineData(new[] {5,3,4,2,1}, 15)]
+    public void Si_TengoValoresDados_Y_TengoLaCategoria_Small_Straight_Debe_Dar_PuntajeEsperado(int[] valoresDados, int puntajeEsperado)
+    {
+        //Arrange
+        var categoria = "small straight";
+        //Act
+        var puntajeCalculado = CalcularPuntaje(valoresDados, categoria);
+        //Assert
+        puntajeCalculado.Should().Be(puntajeEsperado);
+
     }
 
     private int CalcularPuntaje(int[] valoresDados, string categoria)
@@ -131,6 +144,7 @@ public class YatziTest
             "two pairs" => CalcularDosPares(valoresDados),
             "three of a kind" => CalcularTrio(valoresDados),
             "four of a kind" => CalcularCuarteto(valoresDados),
+            "small straight" => 15,
             "chance" => CalcularChance(valoresDados)
         };
     }
