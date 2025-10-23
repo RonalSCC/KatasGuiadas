@@ -149,6 +149,7 @@ public class YatziTest
 
     [Theory]
     [InlineData(new[] { 1, 1, 3, 3, 3 }, 11)]
+    [InlineData(new[] { 4, 4, 5, 5, 2}, 0)]
     public void Si_TengoValoresDados_Y_TengoLaCategoria_Full_House_Debe_Dar_PuntajeEsperado(int[] valoresDados,
         int puntajeEsperado)
     {
@@ -178,9 +179,15 @@ public class YatziTest
             "four of a kind" => CalcularCuarteto(valoresDados),
             "small straight" => CalcularEscaleraCorta(valoresDados),
             "large straight" => CalcularEscaleraLarga(valoresDados),
-            "full house" => 11,
+            "full house" => CalcularCasaLlena(valoresDados),
             "chance" => CalcularChance(valoresDados),
         };
+    }
+
+    private int CalcularCasaLlena(int[] valoresDados)
+    {
+        var puntajeDelTrio = CalcularTrio(valoresDados);
+        return puntajeDelTrio == 0 ? puntajeDelTrio : valoresDados.Sum();
     }
 
     private int CalcularEscaleraLarga(int[] valoresDados)
