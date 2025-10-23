@@ -150,6 +150,7 @@ public class YatziTest
     [Theory]
     [InlineData(new[] { 1, 1, 3, 3, 3 }, 11)]
     [InlineData(new[] { 4, 4, 5, 5, 2}, 0)]
+    [InlineData(new [] { 2,2,2,3,4 }, 0)]
     public void Si_TengoValoresDados_Y_TengoLaCategoria_Full_House_Debe_Dar_PuntajeEsperado(int[] valoresDados,
         int puntajeEsperado)
     {
@@ -186,8 +187,14 @@ public class YatziTest
 
     private int CalcularCasaLlena(int[] valoresDados)
     {
-        var puntajeDelTrio = CalcularTrio(valoresDados);
-        return puntajeDelTrio == 0 ? puntajeDelTrio : valoresDados.Sum();
+        var puntajeTrio = CalcularTrio(valoresDados);
+        var puntajePar = valoresDados
+            .CountBy(valorDado => valorDado)
+            .Where(conteo => conteo.Value == 2)
+            .Select(par => par.Key * 2)
+            .FirstOrDefault() ;
+        
+        return (puntajeTrio == 0 || puntajePar == 0) ? 0 : valoresDados.Sum();
     }
 
     private int CalcularEscaleraLarga(int[] valoresDados)
