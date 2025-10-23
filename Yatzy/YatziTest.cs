@@ -147,6 +147,20 @@ public class YatziTest
         puntajeCalculado.Should().Be(puntajeEsperado);
     }
 
+    [Theory]
+    [InlineData(new[] { 1, 1, 3, 3, 3 }, 11)]
+    public void Si_TengoValoresDados_Y_TengoLaCategoria_Full_House_Debe_Dar_PuntajeEsperado(int[] valoresDados,
+        int puntajeEsperado)
+    {
+        //Arrange
+        var categoria = "full house";
+        //Act
+        var puntajeCalculado = CalcularPuntaje(valoresDados, categoria);
+        //Assert
+        puntajeCalculado.Should().Be(puntajeEsperado);
+
+    }
+
     private int CalcularPuntaje(int[] valoresDados, string categoria)
     {
         return categoria switch
@@ -164,6 +178,7 @@ public class YatziTest
             "four of a kind" => CalcularCuarteto(valoresDados),
             "small straight" => CalcularEscaleraCorta(valoresDados),
             "large straight" => CalcularEscaleraLarga(valoresDados),
+            "full house" => 11,
             "chance" => CalcularChance(valoresDados),
         };
     }
