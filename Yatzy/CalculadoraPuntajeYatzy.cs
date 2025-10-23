@@ -1,107 +1,84 @@
 ﻿namespace Yatzy;
 
-public class CalculadoraPuntajeYatzy
+public class CalculadoraPuntajeYatzy(Lanzamiento lanzamiento)
 {
-    public int CalcularPuntaje(int[] lanzamiento, string categoria)
+    private readonly Lanzamiento _lanzamiento = lanzamiento;
+
+    public int CalcularPuntaje(string categoria)
     {
         return categoria switch
         {
-            "yatzy" => CalcularYatzy(lanzamiento),
-            "ones" => CalcularNumericas(lanzamiento, CategoriasNumericas.Ones),
-            "twos" => CalcularNumericas(lanzamiento, CategoriasNumericas.Twos),
-            "threes" => CalcularNumericas(lanzamiento, CategoriasNumericas.Threes),
-            "fours" => CalcularNumericas(lanzamiento, CategoriasNumericas.Fours),
-            "fives" => CalcularNumericas(lanzamiento, CategoriasNumericas.Fives),
-            "sixes" => CalcularNumericas(lanzamiento, CategoriasNumericas.Sixes),
-            "pair" => CalcularPares(lanzamiento),
-            "two pairs" => CalcularDosPares(lanzamiento),
-            "three of a kind" => CalcularTrio(lanzamiento),
-            "four of a kind" => CalcularCuarteto(lanzamiento),
-            "small straight" => CalcularEscaleraCorta(lanzamiento),
-            "large straight" => CalcularEscaleraLarga(lanzamiento),
-            "full house" => CalcularCasaLlena(lanzamiento),
-            "chance" => CalcularChance(lanzamiento),
+            "yatzy" => CalcularYatzy(),
+            "ones" => _lanzamiento.SumarRepeticiones(1),
+            "twos" => _lanzamiento.SumarRepeticiones(2),
+            "threes" => _lanzamiento.SumarRepeticiones(3),
+            "fours" => _lanzamiento.SumarRepeticiones(4),
+            "fives" => _lanzamiento.SumarRepeticiones(5),
+            "sixes" => _lanzamiento.SumarRepeticiones(6),
+            "pair" => CalcularPares(),
+            "two pairs" => CalcularDosPares(),
+            "three of a kind" => CalcularTrio(),
+            "four of a kind" => CalcularCuarteto(),
+            "small straight" => CalcularEscaleraCorta(),
+            "large straight" => CalcularEscaleraLarga(),
+            "full house" => CalcularCasaLlena(),
+            "chance" => CalcularChance(),
         };
     }
 
-    private static int CalcularChance(int[] lanzamiento)
+    private int CalcularChance()
     {
-        return lanzamiento.Sum();
+        return _lanzamiento.ObtenerSumaDeLosDados();
     }
     
-    private static int CalcularNumericas(int[] lanzamiento, CategoriasNumericas tipoCategoria)
+    private int CalcularPares()
     {
-        return lanzamiento.Where(w => w == (int)tipoCategoria).Sum();
-    }
-    
-    private static int CalcularPares(int[] lanzamiento)
-    {
-        var mayorParEncontrado = ObtenerElValorDelDadoSegunLaCantidadDeRepeticiones(lanzamiento, 2);
+        var mayorParEncontrado = _lanzamiento.ObtenerElValorDelDadoSegunLaCantidadDeRepeticiones(2);
         return mayorParEncontrado * 2;
     }
     
-    private int CalcularDosPares(int[] lanzamiento)
+    private int CalcularDosPares()
     {
-        var listaPares = lanzamiento
-            .CountBy(valorDado => valorDado)
-            .Where(conteo => conteo.Value > 1)
-            .Select(grupo => grupo.Key)
-            .ToList();
-
+        var listaPares = _lanzamiento.ObtenerListaDePares(); 
         return listaPares.Count == 2 ? listaPares.Select(pares => pares * 2).Sum() : 0;
     }
     
-    private static int CalcularTrio(int[] lanzamiento)
+    private int CalcularTrio()
     {
-        var valorTrio = ObtenerElValorDelDadoSegunLaCantidadDeRepeticiones(lanzamiento, 3);
-
+        var valorTrio = _lanzamiento.ObtenerElValorDelDadoSegunLaCantidadDeRepeticiones(3);
         return valorTrio * 3;
     }
     
-    private int CalcularCuarteto(int[] lanzamiento)
+    private int CalcularCuarteto()
     {
-        var valorCuarteto = ObtenerElValorDelDadoSegunLaCantidadDeRepeticiones(lanzamiento, 4);
-
+        var valorCuarteto = _lanzamiento.ObtenerElValorDelDadoSegunLaCantidadDeRepeticiones(4);
         return valorCuarteto * 4;
     }
     
-    private static int ObtenerElValorDelDadoSegunLaCantidadDeRepeticiones(int[] lanzamiento, int cantidadDeApariciones)
+    private int CalcularYatzy()
     {
-        return lanzamiento.CountBy(valorDado => valorDado)
-            .Where(conteo => conteo.Value >= cantidadDeApariciones)
-            .Select(conteo => conteo.Key)
-            .OrderByDescending(conteo => conteo)
-            .FirstOrDefault();
-    }
-    
-    private static int CalcularYatzy(int[] lanzamiento)
-    {
-        var sonTodosIguales = lanzamiento.All(x => x.Equals(lanzamiento[0]));
+        var sonTodosIguales = _lanzamiento.SonTodosIguales();
         return sonTodosIguales ? 50 : 0;
     }
     
-    private int CalcularCasaLlena(int[] lanzamiento)
+    private int CalcularCasaLlena()
     {
-        var puntajeTrio = CalcularTrio(lanzamiento);
-        var puntajePar = lanzamiento
-            .CountBy(valorDado => valorDado)
-            .Where(conteo => conteo.Value == 2)
-            .Select(par => par.Key * 2)
-            .FirstOrDefault() ;
+        var puntajeTrio = CalcularTrio();
+        var esParEstricto = _lanzamiento.EsParEstricto();
         
-        return (puntajeTrio == 0 || puntajePar == 0) ? 0 : lanzamiento.Sum();
+        return (puntajeTrio == 0 || !esParEstricto) ? 0 : _lanzamiento.ObtenerSumaDeLosDados();
     }
 
-    private int CalcularEscaleraCorta(int[] lanzamiento)
+    private int CalcularEscaleraCorta()
     {
-        var esEscaleraCorta = lanzamiento.Order().SequenceEqual([1, 2, 3, 4, 5]);
+        var esEscaleraCorta = _lanzamiento.EsEscaleraCorta();
 
         return esEscaleraCorta ? 15 : 0;
     }
     
-    private int CalcularEscaleraLarga(int[] lanzamiento)
+    private int CalcularEscaleraLarga()
     {
-        var esEscaleraLarga = lanzamiento.Order().SequenceEqual([2,3,4,5,6]);
+        var esEscaleraLarga = _lanzamiento.EsEscaleraLarga();
         return esEscaleraLarga ? 20 : 0;
     }
 

@@ -4,8 +4,6 @@ namespace Yatzy;
 
 public class YatziTest
 {
-    private readonly CalculadoraPuntajeYatzy _calculadoraPuntajeYatzy = new CalculadoraPuntajeYatzy();
-
     [Theory]
     [InlineData(new[] { 1, 1, 3, 3, 6 }, 14)]
     [InlineData(new[] { 4, 5, 5, 6, 1 }, 21)]
@@ -16,7 +14,7 @@ public class YatziTest
         var categoria = "chance";
 
         //Act
-        var puntajeCalculado = _calculadoraPuntajeYatzy.CalcularPuntaje(valoresDados, categoria);
+        var puntajeCalculado = new CalculadoraPuntajeYatzy(new Lanzamiento(valoresDados)).CalcularPuntaje(categoria);
         //Assert
         puntajeCalculado.Should().Be(puntajeEsperado);
     }
@@ -30,7 +28,7 @@ public class YatziTest
         //Arrange
         var categoria = "yatzy";
         //Act
-        var puntajeCalculado = _calculadoraPuntajeYatzy.CalcularPuntaje(valoresDados, categoria);
+        var puntajeCalculado = new CalculadoraPuntajeYatzy(new Lanzamiento(valoresDados)).CalcularPuntaje(categoria);
         //Assert
         puntajeCalculado.Should().Be(puntajeEsperado);
     }
@@ -54,7 +52,7 @@ public class YatziTest
     {
         //Arrange
         //Act
-        var puntajeCalculado = _calculadoraPuntajeYatzy.CalcularPuntaje(valoresDados, categoria);
+        var puntajeCalculado = new CalculadoraPuntajeYatzy(new Lanzamiento(valoresDados)).CalcularPuntaje(categoria);
         //Assert
         puntajeCalculado.Should().Be(puntajeEsperado);
     }
@@ -69,7 +67,7 @@ public class YatziTest
         //Arrange
         var categoria = "pair";
         //Act
-        var puntajeCalculado = _calculadoraPuntajeYatzy.CalcularPuntaje(valoresDados, categoria);
+        var puntajeCalculado = new CalculadoraPuntajeYatzy(new Lanzamiento(valoresDados)).CalcularPuntaje(categoria);
         //Assert
         puntajeCalculado.Should().Be(puntajeEsperado);
     }
@@ -84,7 +82,7 @@ public class YatziTest
         //Arrange
         var categoria = "two pairs";
         //Act
-        var puntajeCalculado = _calculadoraPuntajeYatzy.CalcularPuntaje(valoresDados, categoria);
+        var puntajeCalculado = new CalculadoraPuntajeYatzy(new Lanzamiento(valoresDados)).CalcularPuntaje(categoria);
         //Assert
         puntajeCalculado.Should().Be(puntajeEsperado);
     }
@@ -101,7 +99,7 @@ public class YatziTest
         var categoria = "three of a kind";
 
         //Act
-        var puntajeCalculado = _calculadoraPuntajeYatzy.CalcularPuntaje(valoresDados, categoria);
+        var puntajeCalculado = new CalculadoraPuntajeYatzy(new Lanzamiento(valoresDados)).CalcularPuntaje(categoria);
 
         //Assert
         puntajeCalculado.Should().Be(puntajeEsperado);
@@ -117,7 +115,7 @@ public class YatziTest
         //Arrange
         var categoria = "four of a kind";
         //Act
-        var puntajeCalculado = _calculadoraPuntajeYatzy.CalcularPuntaje(valoresDados, categoria);
+        var puntajeCalculado = new CalculadoraPuntajeYatzy(new Lanzamiento(valoresDados)).CalcularPuntaje(categoria);
         //Assert
         puntajeCalculado.Should().Be(puntajeEsperado);
     }
@@ -131,7 +129,7 @@ public class YatziTest
         //Arrange
         var categoria = "small straight";
         //Act
-        var puntajeCalculado = _calculadoraPuntajeYatzy.CalcularPuntaje(valoresDados, categoria);
+        var puntajeCalculado = new CalculadoraPuntajeYatzy(new Lanzamiento(valoresDados)).CalcularPuntaje(categoria);
         //Assert
         puntajeCalculado.Should().Be(puntajeEsperado);
     }
@@ -146,7 +144,7 @@ public class YatziTest
         var categoria = "large straight";
 
         // Act
-        var puntajeCalculado = _calculadoraPuntajeYatzy.CalcularPuntaje(valoresDados, categoria);
+        var puntajeCalculado = new CalculadoraPuntajeYatzy(new Lanzamiento(valoresDados)).CalcularPuntaje(categoria);
 
         //Assert
         puntajeCalculado.Should().Be(puntajeEsperado);
@@ -162,21 +160,9 @@ public class YatziTest
         //Arrange
         var categoria = "full house";
         //Act
-        var puntajeCalculado = _calculadoraPuntajeYatzy.CalcularPuntaje(valoresDados, categoria);
+        var puntajeCalculado = new CalculadoraPuntajeYatzy(new Lanzamiento(valoresDados)).CalcularPuntaje(categoria);
         //Assert
         puntajeCalculado.Should().Be(puntajeEsperado);
 
     }
-}
-
-
-
-public enum CategoriasNumericas
-{
-    Ones = 1,
-    Twos = 2,
-    Threes = 3,
-    Fours = 4,
-    Fives = 5,
-    Sixes = 6
 }
